@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meni Söýýäňmi?</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #0C1012;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    color: white;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 40px;
+}
+
+button {
+    padding: 14px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#yesBtn {
+    left: 40%;
+    top: 60%;
+    background: #00c853;
+    color: white;
+}
+
+#noBtn {
+    left: 55%;
+    top: 60%;
+    background: #d50000;
+    color: white;
+}
+
+.heart {
+    position: fixed;
+    top: -50px;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="mainText">Meni söýýäňmi? ❤️</h1>
+</div>
+
+<button id="yesBtn">Howa</button>
+<button id="noBtn">Yok</button>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const text = document.getElementById("mainText");
+
+let heartInterval;
+
+// Yok gaçýar
+document.addEventListener("mousemove", function(e) {
+    const btnRect = noBtn.getBoundingClientRect();
+    const btnX = btnRect.left + btnRect.width / 2;
+    const btnY = btnRect.top + btnRect.height / 2;
+
+    const distance = Math.sqrt(
+        Math.pow(e.clientX - btnX, 2) + 
+        Math.pow(e.clientY - btnY, 2)
+    );
+
+    if (distance < 120) {
+        const newX = Math.random() * (window.innerWidth - btnRect.width);
+        const newY = Math.random() * (window.innerHeight - btnRect.height);
+
+        noBtn.style.left = newX + "px";
+        noBtn.style.top = newY + "px";
+    }
+});
+
+// Howa basylanda
+yesBtn.addEventListener("click", function() {
+
+    text.innerHTML = "Menem seni söýýän ❤️";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    heartInterval = setInterval(() => {
+
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart");
+
+        const size = 15 + Math.random() * 30;
+        heart.style.fontSize = size + "px";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        heart.style.filter = "drop-shadow(0 0 10px rgba(255,0,100,0.8))";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+
+    }, 150);
+});
+</script>
+
+</body>
+</html>
